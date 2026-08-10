@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郑子轩 | 奶公工作室</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        body {
+            background-color: #f8f9fb;
+            color: #3a3a3a;
+            line-height: 1.7;
+        }
+        :root {
+            --main-color: #5B8DEF;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            padding: 1.2rem 1rem;
+        }
+        .nav-container a {
+            text-decoration: none;
+            color: #444;
+            font-size: 1rem;
+            transition: color 0.25s;
+        }
+        .nav-container a:hover {
+            color: var(--main-color);
+        }
+        .login-btn {
+            padding: 6px 16px;
+            border: 1px solid var(--main-color);
+            border-radius: 20px;
+            color: var(--main-color);
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .login-btn:hover {
+            background-color: var(--main-color);
+            color: white;
+        }
+
+        /* 主体容器 */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        /* 头像 */
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--main-color);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+        .slogan {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 关于模块 */
+        .about-block {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            margin-bottom: 2.5rem;
+        }
+        .about-block h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2d2d2d;
+        }
+        .about-block p {
+            color: #4f4f4f;
+            font-size: 1rem;
+        }
+
+        /* 社交图标区域 */
+        .social-area h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            cursor: pointer;
+            transition: color 0.25s;
+        }
+        .social-area h2:hover {
+            color: var(--main-color);
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.4rem;
+        }
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: white;
+            color: var(--main-color);
+            border: 1px solid var(--main-color);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        .social-links a:hover {
+            background-color: var(--main-color);
+            color: white;
+        }
+
+        /* 页脚 */
+        footer {
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* 微信添加好友弹窗样式 */
+        .modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .modal-box {
+            background: #fff;
+            width: 360px;
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            right: 16px;
+            top: 12px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #888;
+        }
+        .close-modal:hover {
+            color: #333;
+        }
+        .modal-box h3 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+        .qrcode-wrap {
+            width: 260px;
+            height: auto;
+            margin: 0 auto 16px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .qrcode-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .tip-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            .nav-container {
+                gap: 1.2rem;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+            .modal-box {
+                width: 90%;
+                max-width: 360px;
+            }
+            .qrcode-wrap {
+                width: 90%;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home">首页</a>
+            <a href="#about">关于</a>
+            <a href="#contact" id="contactNavBtn">联系我</a>
+            <button class="login-btn" id="openLoginModal">微信添加</button>
+        </div>
+    </nav>
+
+    <main class="container" id="home">
+        <img class="avatar" src="https://picsum.photos/id/1005/300/300" alt="郑子轩头像">
+
+        <h1>郑子轩</h1>
+        <p class="slogan">嗨嗨，这里是富有活力的 “奶公工作室 ”频道！</p>
+
+        <div class="about-block" id="about">
+            <h2>关于我</h2>
+            <p>热爱探索新鲜事物，拥有持续的好奇心与执行力。喜欢设计、创意创作，对待每件事情认真专注。乐于交流学习，不断沉淀自我，持续创造有趣、有价值的内容。欢迎和我一起交流想法！</p>
+        </div>
+
+        <div class="social-area" id="contact">
+            <h2 id="contactTitle">联系我</h2>
+            <div class="social-links">
+                <a href="#" target="_blank"><i class="fa-brands fa-weixin"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fa-solid fa-envelope"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-bilibili"></i></a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        ©2026 奶公工作室
+    </footer>
+
+    <!-- 微信添加好友弹窗 -->
+    <div class="modal-mask" id="loginMask">
+        <div class="modal-box">
+            <span class="close-modal" id="closeModal">×</span>
+            <h3>微信扫码添加好友</h3>
+            <div class="qrcode-wrap">
+                <!-- 此处固定填写本地文件名，和你保存的图片名称一致即可 -->
+                <img src="wechat-qrcode.png" alt="微信添加好友二维码">
+            </div>
+            <p class="tip-text">请使用微信扫描上方二维码，添加我为好友</p>
+        </div>
+    </div>
+
+    <script>
+        // 弹窗控制逻辑
+        const openLoginModal = document.getElementById('openLoginModal');
+        const loginMask = document.getElementById('loginMask');
+        const closeModal = document.getElementById('closeModal');
+        const contactNavBtn = document.getElementById('contactNavBtn');
+        const contactTitle = document.getElementById('contactTitle');
+
+        // 通用打开弹窗函数
+        function showModal(){
+            loginMask.style.display = 'flex';
+        }
+        // 多位置触发弹窗：导航微信按钮、导航联系我、页面联系我标题
+        openLoginModal.addEventListener('click', showModal);
+        contactNavBtn.addEventListener('click', showModal);
+        contactTitle.addEventListener('click', showModal);
+
+        // 关闭弹窗
+        closeModal.addEventListener('click', () => {
+            loginMask.style.display = 'none';
+        });
+        // 点击遮罩空白区域关闭弹窗
+        loginMask.addEventListener('click', (e) => {
+            if(e.target === loginMask){
+                loginMask.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
